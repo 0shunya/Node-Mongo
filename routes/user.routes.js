@@ -7,8 +7,14 @@ import { ensureAuthenticated } from '../middlewares/auth.middleware.js';
 
 const router = express.Router()
 
-router.patch('/', async(req, res)=> {
+router.patch('/', ensureAuthenticated, async(req, res)=> {
     const {name} = req.body;
+
+    await User.findByIdAndUpdate(req.user._id, {
+        name,
+    })
+
+    return res.json({ status: 'sucess' });
 })
 
 router.post('/signup', ensureAuthenticated, async(req, res) => {
